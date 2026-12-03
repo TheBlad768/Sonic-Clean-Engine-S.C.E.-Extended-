@@ -19,8 +19,8 @@ Obj_Tails_Tail:
 		move.w	#make_art_tile(ArtTile_Player_2_Tail,0,FALSE),art_tile(a0)
 
 		; set screen coordinates flag and height and width
-		move.l	#bytes_to_long( \
-			setBit(render_flags.level), \
+		move.l	#makeLongB( \
+			bit2mask(render_flags.level), \
 		0,48/2,48/2 \
 		),render_flags(a0)
 
@@ -68,7 +68,7 @@ Obj_Tails_Tail:
 		beq.s	.dplc								; if not, branch
 		cmpi.b	#3,anim(a0)							; is this the Directional animation?
 		beq.s	.dplc								; if so, skip the mirroring
-		eori.b	#setBit(render_flags.y_flip),render_flags(a0)			; reverse the vertical mirror render_flag bit (On if Off beforehand and vice versa)
+		eori.b	#bit2mask(render_flags.y_flip),render_flags(a0)			; reverse the vertical mirror render_flag bit (On if Off beforehand and vice versa)
 
 .dplc
 		bsr.w	Tails_Tail_Load_PLC

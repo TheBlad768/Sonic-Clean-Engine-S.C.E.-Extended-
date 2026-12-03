@@ -20,8 +20,8 @@ Obj_Spring:
 		; init
 		move.l	#Map_Spring,mappings_addr(a0)
 		move.w	#make_art_tile(ArtTile_SpikesSprings,0,FALSE),art_tile(a0)	; set red
-		ori.b	#setBit(render_flags.level),render_flags(a0)			; use screen coordinates
-		move.l	#bytes_word_to_long(32/2,32/2,priority_4),height_pixels(a0)	; set height, width and priority
+		ori.b	#bit2mask(render_flags.level),render_flags(a0)			; use screen coordinates
+		move.l	#makeLongBW(32/2,32/2,priority_4),height_pixels(a0)		; set height, width and priority
 		move.w	x_pos(a0),spring.origX(a0)
 		move.w	y_pos(a0),spring.origY(a0)
 
@@ -167,7 +167,7 @@ Obj_Spring_Up_NoSolid:
 ; =============== S U B R O U T I N E =======================================
 
 sub_22F98:
-		move.w	#bytes_to_word(1,0),anim(a0)					; set anim and clear next_anim/prev_anim
+		move.w	#makeWord(1,0),anim(a0)						; set anim and clear next_anim/prev_anim
 		addq.w	#8,y_pos(a1)
 		tst.b	(Reverse_gravity_flag).w					; are we in reverse gravity mode?
 		beq.s	.notgrav							; if not, branch
@@ -205,12 +205,12 @@ loc_23020:
 		andi.b	#$C,d0
 		cmpi.b	#4,d0
 		bne.s	loc_23036
-		move.w	#bytes_to_word($C,$D),top_solid_bit(a1)
+		move.w	#makeWord($C,$D),top_solid_bit(a1)
 
 loc_23036:
 		cmpi.b	#8,d0
 		bne.s	loc_23048
-		move.w	#bytes_to_word($E,$F),top_solid_bit(a1)
+		move.w	#makeWord($E,$F),top_solid_bit(a1)
 
 loc_23048:
 		sfx	sfx_Spring,1
@@ -235,10 +235,10 @@ Obj_Spring_Horizontal:
 		move.w	x_pos(a0),d0
 		sub.w	x_pos(a1),d0
 		blo.s	loc_23088
-		eori.b	#setBit(status.npc.x_flip),d1
+		eori.b	#bit2mask(status.npc.x_flip),d1
 
 loc_23088:
-		andi.b	#setBit(status.npc.x_flip),d1
+		andi.b	#bit2mask(status.npc.x_flip),d1
 		bne.s	loc_23092
 		bsr.s	sub_23190
 
@@ -256,10 +256,10 @@ loc_23092:
 		move.w	x_pos(a0),d0
 		sub.w	x_pos(a1),d0
 		blo.s	loc_230BA
-		eori.b	#setBit(status.npc.x_flip),d1
+		eori.b	#bit2mask(status.npc.x_flip),d1
 
 loc_230BA:
-		andi.b	#setBit(status.npc.x_flip),d1
+		andi.b	#bit2mask(status.npc.x_flip),d1
 		bne.s	loc_230C4
 		bsr.s	sub_23190
 
@@ -276,7 +276,7 @@ loc_230C4:
 ; =============== S U B R O U T I N E =======================================
 
 sub_23190:
-		move.w	#bytes_to_word(3,0),anim(a0)					; set anim and clear next_anim/prev_anim
+		move.w	#makeWord(3,0),anim(a0)						; set anim and clear next_anim/prev_anim
 		move.w	spring.strength(a0),x_vel(a1)
 		addq.w	#8,x_pos(a1)
 		bset	#status.player.x_flip,status(a1)
@@ -316,12 +316,12 @@ loc_23224:
 		andi.b	#$C,d0
 		cmpi.b	#4,d0
 		bne.s	loc_2323A
-		move.w	#bytes_to_word($C,$D),top_solid_bit(a1)
+		move.w	#makeWord($C,$D),top_solid_bit(a1)
 
 loc_2323A:
 		cmpi.b	#8,d0
 		bne.s	loc_2324C
-		move.w	#bytes_to_word($E,$F),top_solid_bit(a1)
+		move.w	#makeWord($E,$F),top_solid_bit(a1)
 
 loc_2324C:
 		bclr	#p1_pushing_bit,status(a0)
@@ -453,7 +453,7 @@ sub_233CA:
 		addi.w	#8*2,y_pos(a1)
 
 .notgrav
-		move.w	#bytes_to_word(1,0),anim(a0)					; set anim and clear next_anim/prev_anim
+		move.w	#makeWord(1,0),anim(a0)						; set anim and clear next_anim/prev_anim
 		move.w	spring.strength(a0),y_vel(a1)
 		neg.w	y_vel(a1)
 		cmpi.w	#$1000,y_vel(a1)
@@ -483,12 +483,12 @@ loc_23444:
 		andi.b	#$C,d0
 		cmpi.b	#4,d0
 		bne.s	loc_2345A
-		move.w	#bytes_to_word($C,$D),top_solid_bit(a1)
+		move.w	#makeWord($C,$D),top_solid_bit(a1)
 
 loc_2345A:
 		cmpi.b	#8,d0
 		bne.s	loc_2346C
-		move.w	#bytes_to_word($E,$F),top_solid_bit(a1)
+		move.w	#makeWord($E,$F),top_solid_bit(a1)
 
 loc_2346C:
 		bset	#status.player.in_air,status(a1)
@@ -556,7 +556,7 @@ loc_234FC:
 ; ---------------------------------------------------------------------------
 
 loc_2350A:
-		move.w	#bytes_to_word(5,0),anim(a0)					; set anim and clear next_anim/prev_anim
+		move.w	#makeWord(5,0),anim(a0)						; set anim and clear next_anim/prev_anim
 		move.w	spring.strength(a0),d0
 		move.w	d0,x_vel(a1)
 		move.w	d0,y_vel(a1)
@@ -597,12 +597,12 @@ loc_235A2:
 		andi.b	#$C,d0
 		cmpi.b	#4,d0
 		bne.s	loc_235B8
-		move.w	#bytes_to_word($C,$D),top_solid_bit(a1)
+		move.w	#makeWord($C,$D),top_solid_bit(a1)
 
 loc_235B8:
 		cmpi.b	#8,d0
 		bne.s	loc_235CA
-		move.w	#bytes_to_word($E,$F),top_solid_bit(a1)
+		move.w	#makeWord($E,$F),top_solid_bit(a1)
 
 loc_235CA:
 		sfx	sfx_Spring,1
@@ -647,7 +647,7 @@ loc_2360E:
 ; =============== S U B R O U T I N E =======================================
 
 sub_23624:
-		move.w	#bytes_to_word(5,0),anim(a0)					; set anim and clear next_anim/prev_anim
+		move.w	#makeWord(5,0),anim(a0)						; set anim and clear next_anim/prev_anim
 		move.w	spring.strength(a0),d0
 		move.w	d0,x_vel(a1)
 		move.w	d0,y_vel(a1)
@@ -690,12 +690,12 @@ loc_236BA:
 		andi.b	#$C,d0
 		cmpi.b	#4,d0
 		bne.s	loc_236D0
-		move.w	#bytes_to_word($C,$D),top_solid_bit(a1)
+		move.w	#makeWord($C,$D),top_solid_bit(a1)
 
 loc_236D0:
 		cmpi.b	#8,d0
 		bne.s	loc_236E2
-		move.w	#bytes_to_word($E,$F),top_solid_bit(a1)
+		move.w	#makeWord($E,$F),top_solid_bit(a1)
 
 loc_236E2:
 		sfx	sfx_Spring, 1
