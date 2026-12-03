@@ -3151,7 +3151,10 @@ loc_128A8:
 			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
-		ori.b	#render_flags.y_flip,render_flags(a0)
+		ori.b	#( \
+			bit2mask(render_flags.x_flip) \
+		),render_flags(a0)
+
 		addi.b	#-8,d0
 		divu.w	#$16,d0
 		add.b	d3,d0
@@ -3245,7 +3248,10 @@ loc_1295A:
 			bit2mask(render_flags.y_flip) \
 		),render_flags(a0)
 
-		ori.b	#render_flags.y_flip,render_flags(a0)
+		ori.b	#( \
+			bit2mask(render_flags.x_flip) \
+		),render_flags(a0)
+
 		addi.b	#$B,d0
 		divu.w	#$16,d0
 		add.b	d3,d0
@@ -3343,7 +3349,10 @@ loc_129F6:
 
 		and.b	status(a0),d2
 		beq.s	loc_12A12
-		ori.b	#render_flags.y_flip,render_flags(a0)
+
+		ori.b	#( \
+			bit2mask(render_flags.x_flip) \
+		),render_flags(a0)
 
 loc_12A12:
 		addi.b	#$B,d0
