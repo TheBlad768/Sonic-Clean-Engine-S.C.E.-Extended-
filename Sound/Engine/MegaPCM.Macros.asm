@@ -1,7 +1,7 @@
 
 ; ==============================================================================
 ; ------------------------------------------------------------------------------
-; Mega PCM 2.1 - DAC Sound Driver (Macro Definitions)
+; Mega PCM 2.2 - DAC Sound Driver (Macro Definitions)
 ;
 ; Documentation, examples and source code are available at:
 ; - https://github.com/vladikcomper/MegaPCM/tree/2.x
@@ -76,7 +76,7 @@ __LABEL__: label *
 
 	elseif SAMPLETYPE=TYPE_DPCM
 		if (SAMPLERATE+0)>TYPE_DPCM_MAX_RATE
-			!error "Invalid sample rate: SAMPLERATE. TYPE_DPCM only supports sample rates <= 20600 Hz"
+			!error "Invalid sample rate: SAMPLERATE. TYPE_DPCM only supports sample rates <= 25650 Hz"
 		endif
 		._pitch: set (SAMPLERATE+0)*256/TYPE_DPCM_BASE_RATE
 		dc.b	._desc									; $00	- type, flags, priority
@@ -86,7 +86,7 @@ __LABEL__: label *
 
 	elseif SAMPLETYPE=TYPE_DPCM_TURBO
 		if ((SAMPLERATE+0)<>TYPE_DPCM_TURBO_MAX_RATE)&((SAMPLERATE+0)<>0)
-			!error "Invalid sample rate: SAMPLERATE. TYPE_DPCM_TURBO only supports sample rate of 25800 Hz"
+			!error "Invalid sample rate: SAMPLERATE. TYPE_DPCM_TURBO only supports sample rate of 39200 Hz"
 		endif
 		dc.b	._desc									; $00	- type, flags, priority
 		dc.b	$FF										; $01	- pitch (ignored in Turbo mode)
@@ -327,14 +327,14 @@ PRIO_HIGHEST:	equ	$30		; priority level 3 (higest)
 ; Maximum playback rates:
 TYPE_PCM_TURBO_MAX_RATE:	equ	32000 ; Hz
 TYPE_PCM_MAX_RATE:			equ	25100 ; Hz
-TYPE_DPCM_TURBO_MAX_RATE:	equ	25800 ; Hz
-TYPE_DPCM_MAX_RATE:			equ	20600 ; Hz
+TYPE_DPCM_TURBO_MAX_RATE:	equ	39200 ; Hz
+TYPE_DPCM_MAX_RATE:			equ	25650 ; Hz
 
 ; Internal driver's base rates for pitched playback.
 ; NOTICE: Actual max rates are slightly lower,
 ; because the highest pitch is 255/256, not 256/256.
 TYPE_PCM_BASE_RATE:			equ	25208 ; Hz
-TYPE_DPCM_BASE_RATE:		equ	20691 ; Hz
+TYPE_DPCM_BASE_RATE:		equ	25750 ; Hz
 
 
 ; ------------------------------------------------------------------------------
@@ -375,18 +375,16 @@ MPCM_YM2612_D1:		equ		$A04003
 ; ------------------------------------------------------------------------------
 
 Z_MPCM_DriverReady:	equ $1fc2
-Z_MPCM_CommandInput:	equ $1
+Z_MPCM_CommandInput:	equ $31
 Z_MPCM_VolumeInput:	equ $1fc3
 Z_MPCM_SFXVolumeInput:	equ $1fc4
 Z_MPCM_PanInput:	equ $1fc5
 Z_MPCM_SFXPanInput:	equ $1fc6
 Z_MPCM_LoopId:	equ $1fd3
 Z_MPCM_ActiveSamplePitch:	equ $1fd2
-Z_MPCM_VBlankActive:	equ $1fd9
-Z_MPCM_CalibrationApplied:	equ $1fda
-Z_MPCM_CalibrationScore_ROM:	equ $1fdb
-Z_MPCM_CalibrationScore_RAM:	equ $1fdd
-Z_MPCM_LastErrorCode:	equ $1fdf
+Z_MPCM_CalibrationApplied:	equ $1fdd
+Z_MPCM_CalibrationScore_ROM:	equ $1fd9
+Z_MPCM_CalibrationScore_RAM:	equ $1fdb
 Z_MPCM_SampleTable:	equ $808
 Z_MPCM_COMMAND_STOP:	equ $1
 Z_MPCM_COMMAND_PAUSE:	equ $2
@@ -395,6 +393,7 @@ Z_MPCM_LOOP_PAUSE:	equ $2
 Z_MPCM_LOOP_PCM:	equ $10
 Z_MPCM_LOOP_PCM_TURBO:	equ $18
 Z_MPCM_LOOP_DPCM:	equ $20
+Z_MPCM_LOOP_DPCM_TURBO:	equ $28
 Z_MPCM_LOOP_CALIBRATION:	equ $80
 Z_MPCM_TYPE_NONE:	equ $0
 Z_MPCM_TYPE_PCM:	equ $2
@@ -403,8 +402,6 @@ Z_MPCM_TYPE_DPCM:	equ $6
 Z_MPCM_TYPE_DPCM_TURBO:	equ $8
 Z_MPCM_TYPE_DPCM_HQ:	equ $a
 Z_MPCM_TYPE_DPCM_HQ_TURBO:	equ $c
-Z_MPCM_ERROR__BAD_SAMPLE_TYPE:	equ $1
-Z_MPCM_ERROR__UNKNOWN_COMMAND:	equ $80
 
 ; ------------------------------------------------------------------------------
 ; MIT License
